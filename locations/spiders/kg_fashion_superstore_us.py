@@ -14,7 +14,6 @@ class KgFashionSuperstoreUSSpider(CrawlSpider, StructuredDataSpider):
     rules = [Rule(LinkExtractor(allow=r"/kg/store/get/\d+$"), callback="parse_sd")]
     wanted_types = ["MensClothingStore"]
     custom_settings = {"ROBOTSTXT_OBEY": False, "USER_AGENT": BROWSER_DEFAULT}
-    requires_proxy = True
     # Every store page links to the same generic brand logo and the same
     # brand-wide Facebook page, neither of which is location-specific.
     drop_attributes = {"image", "facebook"}
